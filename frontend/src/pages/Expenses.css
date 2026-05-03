@@ -1,0 +1,54 @@
+  .em-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.55);
+    z-index: 200; display: flex; align-items: center;
+    justify-content: center; padding: 16px;
+  }
+  .em-card {
+    background: var(--bg-card); border: 1px solid var(--border-md);
+    border-radius: 16px; padding: 28px; width: 100%; max-width: 420px;
+  }
+  .em-handle { display: none; }
+  .em-input {
+    width: 100%; background: var(--bg-input); border: 1px solid var(--border-md);
+    border-radius: 8px; padding: 9px 12px; color: var(--text-1);
+    font-family: 'Google Sans Text', sans-serif; font-size: 14px;
+    outline: none; box-sizing: border-box; -webkit-appearance: none;
+    appearance: none; transition: border-color .15s;
+  }
+  .em-input:focus { border-color: var(--blue); }
+  .em-actions-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+
+  .exp-analytics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .exp-full { grid-column: 1 / -1; }
+  .exp-bd-name { font-size: 13px; color: var(--text-1); flex: 0 0 110px; text-transform: capitalize; }
+
+  .exp-row-btn {
+    background: none; border: none; color: var(--text-2); cursor: pointer;
+    padding: 4px; border-radius: 4px; display: flex; align-items: center;
+    min-width: 28px; min-height: 28px; justify-content: center;
+    -webkit-tap-highlight-color: transparent; transition: color .15s;
+  }
+  .exp-row-btn.edit:hover, .exp-row-btn.edit:active { color: var(--blue-text); }
+  .exp-row-btn.del:hover,  .exp-row-btn.del:active  { color: var(--red-text);  }
+
+  @media (max-width: 540px) {
+    .em-overlay { align-items: flex-end; padding: 0; }
+    .em-card {
+      border-radius: 20px 20px 0 0; max-width: 100%;
+      padding: 6px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+      max-height: 94dvh; overflow-y: auto;
+      animation: em-up .22s cubic-bezier(.32,.72,0,1);
+    }
+    .em-handle {
+      display: block; width: 36px; height: 4px;
+      background: var(--border-md); border-radius: 2px;
+      margin: 10px auto 16px;
+    }
+    .em-input { font-size: 16px; }
+    .em-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .em-actions-row button { border-radius: 12px !important; padding: 12px 0 !important; text-align: center; }
+    @keyframes em-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .exp-analytics { grid-template-columns: 1fr; }
+    .exp-bd-name { flex: 0 0 80px; font-size: 12px; }
+    .exp-row-note { display: none; }
+  }

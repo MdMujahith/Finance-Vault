@@ -1,0 +1,47 @@
+/**
+ * AssetList.css
+ * ─────────────
+ * CRITICAL FIX (Audit Finding #6): 
+ * Moved from dynamic style injection to static CSS import to fix CSP
+ * violations and eliminate unnecessary layout recalculations.
+ */
+
+/* Icon button base styles */
+.al-icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-2);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: color 0.15s ease;
+  min-width: 28px;
+  min-height: 28px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Icon button hover states */
+.al-icon-btn.edit:hover,
+.al-icon-btn.edit:active {
+  color: var(--blue-text);
+}
+
+.al-icon-btn.del:hover,
+.al-icon-btn.del:active {
+  color: var(--red-text);
+}
+
+/* Responsive: Hide bar column on mobile */
+@media (max-width: 480px) {
+  .al-bar-col {
+    display: none !important;
+  }
+  
+  .al-val-col {
+    min-width: 68px !important;
+  }
+}

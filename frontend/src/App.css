@@ -1,0 +1,227 @@
+/*
+ * App.css — Finance Vault
+ * ────────────────────────
+ * Global shared styles that apply across the entire app.
+ * Component-specific styles stay in each component.
+ * Layout and theme tokens live in index.css.
+ */
+
+/* ── Text selection ──────────────────────────────────── */
+::selection {
+  background: rgba(66, 133, 244, 0.22);
+  color: var(--text-1);
+}
+
+/* ── Global animations ───────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52,168,83,0.4); }
+  60%       { box-shadow: 0 0 0 5px rgba(52,168,83,0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Shared modal overlay ────────────────────────────── */
+/* Used by AddModal, GoalModal, LogoutConfirmModal etc.  */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.52);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  animation: fade-in 0.15s ease;
+}
+
+.modal-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-md);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+  animation: slide-up 0.18s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Mobile: modal becomes bottom sheet */
+@media (max-width: 600px) {
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal-card {
+    max-width: 100%;
+    border-radius: 20px 20px 0 0;
+    max-height: 92dvh;
+    overflow-y: auto;
+    animation: slide-up 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+}
+
+/* ── Shared form input ───────────────────────────────── */
+/* Apply to inputs that don't have a component-specific style */
+.fv-input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-md);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-1);
+  font-family: 'Google Sans Text', sans-serif;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  -webkit-appearance: none;
+}
+.fv-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.15);
+}
+.fv-input::placeholder {
+  color: var(--text-2);
+  opacity: 0.6;
+}
+@media (max-width: 768px) {
+  .fv-input { font-size: 16px; }
+}
+
+/* ── Shared select ───────────────────────────────────── */
+.fv-select {
+  background: var(--bg-input);
+  border: 1px solid var(--border-md);
+  border-radius: 8px;
+  padding: 9px 32px 9px 12px;
+  font-size: 13px;
+  color: var(--text-1);
+  font-family: 'Google Sans', sans-serif;
+  outline: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa0a6' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+.fv-select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.15);
+}
+
+/* ── Shared icon button ──────────────────────────────── */
+.fv-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-2);
+  border-radius: 6px;
+  padding: 6px;
+  transition: background 0.12s, color 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.fv-icon-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-1);
+}
+
+/* ── Loading skeleton ────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-hover) 25%,
+    var(--bg-card)  50%,
+    var(--bg-hover) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+  border-radius: 6px;
+}
+
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Empty state ─────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px 20px;
+  text-align: center;
+}
+.empty-state-icon {
+  font-size: 28px;
+  line-height: 1;
+  opacity: 0.5;
+}
+.empty-state-text {
+  font-size: 13px;
+  color: var(--text-2);
+  font-family: 'Google Sans Text', sans-serif;
+}
+
+/* ── Badge ───────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Google Sans', sans-serif;
+  white-space: nowrap;
+}
+.badge-green { background: var(--green-bg); color: var(--green-text); }
+.badge-red   { background: var(--red-bg);   color: var(--red-text);   }
+.badge-blue  { background: rgba(66,133,244,.1); color: var(--blue-text); }
+.badge-muted { background: var(--bg-hover);  color: var(--text-2);    }
+
+/* ── Divider ─────────────────────────────────────────── */
+.fv-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0;
+}
+
+/* ── Spinning icon ───────────────────────────────────── */
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── Truncate text ───────────────────────────────────── */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Monospace numbers ───────────────────────────────── */
+.mono {
+  font-family: 'Google Sans Mono', monospace;
+}

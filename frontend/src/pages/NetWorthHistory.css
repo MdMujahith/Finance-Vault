@@ -1,0 +1,19 @@
+
+  .nwh-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .nwh-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .nwh-del-btn {
+    background: none; border: none; color: var(--text-2); cursor: pointer;
+    padding: 4px; border-radius: 4px; display: inline-flex; align-items: center;
+    min-width: 28px; min-height: 28px; justify-content: center;
+    -webkit-tap-highlight-color: transparent; transition: color .15s;
+  }
+  .nwh-del-btn:hover, .nwh-del-btn:active { color: var(--red-text); }
+  .nwh-stat-val {
+    font-size: 20px; font-weight: 500; font-family: 'Google Sans Mono', monospace;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  @media (max-width: 480px) {
+    .nwh-stats { grid-template-columns: 1fr; }
+    .nwh-stat-val { font-size: 17px; }
+    .nwh-table { min-width: 480px; }
+  }

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" style="background:#111214;">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#4285f4" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Finance Vault" />
+    <title>Finance App</title>
+  </head>
+  <body style="background:#111214; margin:0;">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+<script>
+  (function() {
+    const t = localStorage.getItem('fv_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.style.background = t === 'light' ? '#f0f2f5' : '#111214';
+    document.body && (document.body.style.background = t === 'light' ? '#f0f2f5' : '#111214');
+  })();
+</script>
