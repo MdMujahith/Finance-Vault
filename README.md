@@ -1,5 +1,5 @@
 
-# 🏦 Finance Vault
+# 🏦 
 
 A full-stack, comprehensive personal finance management application designed to track assets, liabilities, cash flow, investments, and financial goals in a unified, responsive dashboard.
 
