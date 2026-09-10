@@ -1,0 +1,54 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   MetricCard.css — Financial summary cards
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.mc-card {
+  padding: var(--space-5) var(--space-5);
+}
+
+.mc-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
+}
+
+.mc-value {
+  font-size: 26px;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  letter-spacing: -0.5px;
+  margin: 0 0 var(--space-3);
+  line-height: 1.1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mc-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+.mc-skeleton-value {
+  height: 28px;
+  width: 60%;
+  background: var(--bg-hover);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 400px) {
+  .mc-value { font-size: 20px; }
+  .mc-card  { padding: var(--space-3) var(--space-3) !important; }
+}

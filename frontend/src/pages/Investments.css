@@ -2,7 +2,7 @@
   .inv-modal { background: var(--bg-card); border: 1px solid var(--border-md); border-radius: 16px; padding: 28px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; }
   .inv-modal-sm { max-width: 340px; padding: 24px; }
   .inv-handle { display: none; }
-  .inv-input { width: 100%; background: var(--bg-input); border: 1px solid var(--border-md); border-radius: 8px; padding: 9px 12px; color: var(--text-1); font-family: 'Google Sans Text', sans-serif; font-size: 14px; outline: none; box-sizing: border-box; -webkit-appearance: none; appearance: none; transition: border-color .15s; }
+  .inv-input { width: 100%; background: var(--bg-input); border: 1px solid var(--border-md); border-radius: 8px; padding: 9px 12px; color: var(--text-1);  font-size: 14px; outline: none; box-sizing: border-box; -webkit-appearance: none; appearance: none; transition: border-color .15s; }
   .inv-input:focus { border-color: var(--blue); }
   .inv-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
   .inv-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }

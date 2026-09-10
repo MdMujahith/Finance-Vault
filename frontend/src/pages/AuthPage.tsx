@@ -25,26 +25,22 @@ const FEATURES = [
     Icon: TrendingUp,
     color: '#4285f4',
     label: 'Portfolio tracking',
-    sub:   'Assets, liabilities & net worth in one view',
-  },
+    sub:   'Assets, liabilities & net worth in one view' },
   {
     Icon: PieChart,
     color: '#34a853',
     label: 'Smart analytics',
-    sub:   'Cash flow, expenses and investment returns',
-  },
+    sub:   'Cash flow, expenses and investment returns' },
   {
     Icon: Wallet,
     color: '#fbbc04',
     label: 'Goal planning',
-    sub:   'Set targets and track your savings progress',
-  },
+    sub:   'Set targets and track your savings progress' },
   {
     Icon: ShieldCheck,
     color: '#ea4335',
     label: 'Private & secure',
-    sub:   'Your data stays yours — JWT protected',
-  },
+    sub:   'Your data stays yours — JWT protected' },
 ];
 
 export default function AuthPage({ onAuth }: Props) {
@@ -99,10 +95,6 @@ export default function AuthPage({ onAuth }: Props) {
 
       {/* ── Left branding panel ── */}
       <section aria-label="Product Features" className="auth-left">
-        <div className="auth-grid" />
-        <div className="auth-orb-1" />
-        <div className="auth-orb-2" />
-
         <div className="auth-left-content">
           {/* Brand */}
           <div className="auth-brand">
@@ -278,8 +270,7 @@ export default function AuthPage({ onAuth }: Props) {
                 background: 'none', border: 'none',
                 color: 'var(--text-2)', cursor: 'pointer',
                 fontSize: 12, fontFamily: "'Google Sans Text', sans-serif",
-                opacity: 0.6, transition: 'opacity .15s',
-              }}
+                opacity: 0.6, transition: 'opacity .15s' }}
               onMouseEnter={e => (e.currentTarget.style.opacity = '1')}
               onMouseLeave={e => (e.currentTarget.style.opacity = '0.6')}
             >

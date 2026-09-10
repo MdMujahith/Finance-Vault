@@ -35,8 +35,7 @@ const CAT_CONFIG: Record<string, { color: string; bg: string; label: string }> =
   travel:     { color: '#00acc1', bg: 'rgba(0,172,193,.12)',   label: 'Travel'         },
   education:  { color: '#9c27b0', bg: 'rgba(156,39,176,.12)', label: 'Education'      },
   retirement: { color: '#e53935', bg: 'rgba(229,57,53,.12)',   label: 'Retirement'     },
-  other:      { color: '#9e9e9e', bg: 'rgba(158,158,158,.12)', label: 'Other'          },
-};
+  other:      { color: '#9e9e9e', bg: 'rgba(158,158,158,.12)', label: 'Other'          } };
 const CATEGORIES = Object.keys(CAT_CONFIG);
 
 function daysLabel(d: number | null): string {
@@ -79,8 +78,7 @@ function GoalModal({ initial, onClose, onSave, fmt: _fmt }: {
 
   const lbl: React.CSSProperties = {
     display: 'block', fontSize: 12, color: 'var(--text-2)',
-    fontWeight: 500, marginBottom: 5,
-  };
+    fontWeight: 500, marginBottom: 5 };
 
   const save = async () => {
     setError('');
@@ -96,9 +94,7 @@ function GoalModal({ initial, onClose, onSave, fmt: _fmt }: {
         body: JSON.stringify({
           name: name.trim(), category: cat,
           target_amount: t, current_amount: c,
-          target_date: date || null, notes: notes || null,
-        }),
-      }));
+          target_date: date || null, notes: notes || null }) }));
       if (!res.ok) throw new Error(await res.text());
       onSave(await res.json());
     } catch (e: any) { setError(e.message ?? 'Save failed'); setSaving(false); }
@@ -204,8 +200,7 @@ function ContributeModal({ goal, onClose, onDone, fmt }: {
     const signed = mode === 'sub' ? -n : n;
     try {
       const res = await fetch(`${API}/goals/${goal.id}/contribute?amount=${signed}`, fetchOpts({
-        method: 'PATCH',
-      }));
+        method: 'PATCH' }));
       if (!res.ok) throw new Error();
       onDone(await res.json());
     } catch { setError('Failed to update'); setSaving(false); }
@@ -242,8 +237,7 @@ function ContributeModal({ goal, onClose, onDone, fmt }: {
               borderColor: mode === m ? (m === 'add' ? 'var(--green)' : 'var(--red)') : 'var(--border-md)',
               background: mode === m ? (m === 'add' ? 'var(--green-bg)' : 'var(--red-bg)') : 'transparent',
               color: mode === m ? (m === 'add' ? 'var(--green-text)' : 'var(--red-text)') : 'var(--text-2)',
-              minHeight: 42,
-            }}>
+              minHeight: 42 }}>
               {m === 'add' ? <Plus size={14} /> : <Minus size={14} />}
               {m === 'add' ? 'Add funds' : 'Withdraw'}
             </button>
@@ -486,8 +480,7 @@ export default function Goals({ formatAmount: fmtProp }: Props) {
               fontSize: 11, fontWeight: 600, padding: '5px 12px', borderRadius: 20, cursor: 'pointer',
               fontFamily: "'Google Sans', sans-serif", border: 'none', minHeight: 30,
               background: filterCat === c ? 'var(--blue)' : 'var(--bg-hover)',
-              color: filterCat === c ? '#fff' : 'var(--text-2)',
-            }}>
+              color: filterCat === c ? '#fff' : 'var(--text-2)' }}>
               {c === 'all' ? 'All' : CAT_CONFIG[c]?.label ?? c}
             </button>
           ))}

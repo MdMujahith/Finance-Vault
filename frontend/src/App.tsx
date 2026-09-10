@@ -9,14 +9,12 @@ import TopBar      from './components/layout/TopBar';
 import Sidebar     from './components/layout/Sidebar';
 import SettingsPanel from './components/layout/SettingsPanel';
 import LogoutConfirmModal from './components/ui/LogoutConfirmModal';
-import FloatingMascot     from './components/ui/FloatingMascot';
+
 import { PageErrorBoundary } from './components/ui/Errorboundary';
 
 // Auth & Icons
 import AuthPage from './pages/AuthPage';
-import {
-  LayoutDashboard, TrendingUp, Target, Briefcase, ReceiptText,
-} from 'lucide-react';
+import { flushSync } from 'react-dom';
 
 // API & Types
 import {
@@ -31,36 +29,6 @@ const Goals           = lazy(() => import('./pages/Goals'));
 const Investments     = lazy(() => import('./pages/Investments'));
 const CashFlow        = lazy(() => import('./pages/CashFlow'));
 
-// ── Bottom nav tabs ───────────────────────────────────────────────────
-const BOTTOM_TABS: { page: Page; label: string; Icon: React.ElementType }[] = [
-  { page: 'dashboard',   label: 'Home',      Icon: LayoutDashboard },
-  { page: 'history',     label: 'History',   Icon: TrendingUp      },
-  { page: 'goals',       label: 'Goals',     Icon: Target          },
-  { page: 'investments', label: 'Invest',    Icon: Briefcase       },
-  { page: 'cashflow',    label: 'Cash Flow', Icon: ReceiptText     },
-];
-
-function BottomNav({ currentPage, onPageChange }: { currentPage: Page; onPageChange: (p: Page) => void; }) {
-  return (
-    <nav className="bottom-nav">
-      {BOTTOM_TABS.map(({ page, label, Icon }) => {
-        const isActive = currentPage === page;
-        return (
-          <button
-            key={page}
-            className={`bottom-nav-btn${isActive ? ' active' : ''}`}
-            onClick={() => onPageChange(page)}
-            aria-label={label}
-          >
-            <span className="bottom-nav-icon"><Icon size={22} strokeWidth={isActive ? 2.2 : 1.8} /></span>
-            <span className="bottom-nav-label">{label}</span>
-            {isActive && <span className="bottom-nav-dot" />}
-          </button>
-        );
-      })}
-    </nav>
-  );
-}
 
 // ══════════════════════════════════════════════════════════════════════
 // Dashboard Shell
@@ -71,6 +39,21 @@ function Dashboard({ user, onLogout }: { user: AuthUser; onLogout: () => void })
   const [page,         setPage]         = useState<Page>('dashboard');
   const [sidebarOpen,  setSidebarOpen]  = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+
+  // Wrapper for 60fps View Transitions API page changes
+  const navigate = (p: Page) => {
+    // @ts-ignore
+    if (!document.startViewTransition) {
+      setPage(p);
+      return;
+    }
+    // @ts-ignore
+    document.startViewTransition(() => {
+      flushSync(() => {
+        setPage(p);
+      });
+    });
+  };
 
   // Lightweight totals state solely for the Sidebar
   const [totals, setTotals] = useState({
@@ -119,8 +102,6 @@ useEffect(() => {
     <div className="app-shell">
       <TopBar
         onMenuClick={() => setSidebarOpen(o => !o)}
-        onPageChange={setPage}
-        currentPage={page}
         onSettingsOpen={() => setSettingsOpen(true)}
         onLogout={onLogout}
         userName={user.name}
@@ -138,7 +119,7 @@ useEffect(() => {
           investmentsTotal={totals.investmentsTotal}
           isOpen={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
-          onPageChange={setPage}
+          onPageChange={navigate}
           currentPage={page}
           formatAmount={formatAmount}
         />
@@ -146,10 +127,10 @@ useEffect(() => {
         <main className="main-scroll">
           <div className="main-inner">
             {(page === 'dashboard' || page === 'assets' || page === 'liabilities') && (
-              <DashboardContainer page={page} setPage={setPage} formatAmount={formatAmount} onDataChange={loadTotals} />
+              <DashboardContainer page={page} setPage={navigate} formatAmount={formatAmount} onDataChange={loadTotals} />
             )}
             
-            <FloatingMascot />
+
             
             {page === 'history' && (
               <PageErrorBoundary>
@@ -182,11 +163,6 @@ useEffect(() => {
           </div>
         </main>
       </div>
-
-      <BottomNav
-        currentPage={page}
-        onPageChange={p => { setPage(p); setSidebarOpen(false); }}
-      />
 
       <SettingsPanel isOpen={settingsOpen} onClose={() => setSettingsOpen(false)} user={user} />
     </div>

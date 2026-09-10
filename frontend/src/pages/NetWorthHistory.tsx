@@ -12,8 +12,7 @@
 import { useEffect, useState, useRef } from 'react';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid,
-  Tooltip, ResponsiveContainer, ReferenceLine,
-} from 'recharts';
+  Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
 import { Camera, Trash2, TrendingUp, TrendingDown } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
 import ConfirmDeleteModal from '../components/ui/ConfirmDeleteModal'; // ✨ NEW IMPORT
@@ -52,8 +51,7 @@ interface NWEntry {
 function CustomTooltip({
   active,
   payload,
-  label,
-}: {
+  label }: {
   active?: boolean;
   payload?: NWEntry[];
   label?: string;
@@ -111,8 +109,7 @@ useEffect(() => {
     setSnapping(true); setError('');
     try {
       const res = await fetch(`${API}/net-worth-history/snapshot-now`, fetchOpts({
-        method: 'POST',
-      }));
+        method: 'POST' }));
       if (!res.ok) throw new Error();
       await load();
     } catch { setError('Snapshot failed'); }
@@ -138,8 +135,7 @@ useEffect(() => {
     month:       monthLabel(h.month),
     Assets:      h.total_assets,
     Liabilities: h.total_liabilities,
-    'Net Worth': h.net_worth,
-  }));
+    'Net Worth': h.net_worth }));
 
   const latest    = history[history.length - 1];
   const previous  = history[history.length - 2];

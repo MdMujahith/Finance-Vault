@@ -24,7 +24,7 @@ const CSS = `
   .cdm-actions { display: flex; gap: 10px; margin-top: 24px; }
   .cdm-actions button {
     flex: 1; padding: 10px 0; border-radius: 12px; font-size: 14px;
-    font-family: 'Google Sans', sans-serif; font-weight: 500; cursor: pointer;
+     font-weight: 500; cursor: pointer;
   }
   .cdm-cancel {
     background: var(--bg-input); border: 1px solid var(--border-md);

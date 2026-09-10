@@ -70,8 +70,7 @@ export default function AddModal({ type, initial, onClose, onSave }: Props) {
         // ✨ Secure fetch integrated
         const res = await fetch(`${API}${endpoint}`, fetchOpts({
           method: 'PUT',
-          body: JSON.stringify(body),
-        }));
+          body: JSON.stringify(body) }));
         
         if (!res.ok) throw new Error(await res.text());
         onSave({ name: name.trim(), category, value: cur, purchase_value: isAsset ? parseFloat(purchaseVal) : undefined, type: type as 'assets' | 'liabilities' });
@@ -85,8 +84,7 @@ export default function AddModal({ type, initial, onClose, onSave }: Props) {
   };
 
   const lbl: React.CSSProperties = {
-    display: 'block', fontSize: 12, color: 'var(--text-2)', fontWeight: 500, marginBottom: 6,
-  };
+    display: 'block', fontSize: 12, color: 'var(--text-2)', fontWeight: 500, marginBottom: 6 };
 
   return (
     <div className="am-overlay" onClick={onClose}>

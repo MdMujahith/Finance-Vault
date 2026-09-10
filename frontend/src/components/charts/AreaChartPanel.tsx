@@ -55,10 +55,10 @@ function monthLabel(m: string) {
 
 function fmtY(v: number) {
   const a = Math.abs(v); const sign = v < 0 ? '-' : '';
-  if (a >= 10_000_000) return sign + '₹' + (a / 10_000_000).toFixed(1) + 'Cr';
-  if (a >= 100_000)    return sign + '₹' + Math.round(a / 100_000) + 'L';
-  if (a >= 1_000)      return sign + '₹' + Math.round(a / 1_000)   + 'K';
-  return sign + '₹' + a;
+  if (a >= 10_000_000) return sign + (a / 10_000_000).toFixed(1) + 'Cr';
+  if (a >= 100_000)    return sign + Math.round(a / 100_000) + 'L';
+  if (a >= 1_000)      return sign + Math.round(a / 1_000)   + 'K';
+  return sign + String(a);
 }
 
 // Plain interface — NO TooltipProps import — props passed individually at call site
@@ -89,7 +89,7 @@ function CustomTooltip({ active, payload, label, formatAmount }: CustomTooltipPr
               background: p.color, flexShrink: 0 }} />
             <span style={{ color: 'var(--text-2)', fontSize: 11 }}>{p.name}</span>
           </span>
-          <span style={{ color: 'var(--text-1)', fontFamily: "'Google Sans Mono', monospace",
+          <span style={{ color: 'var(--text-1)', fontVariantNumeric: 'tabular-nums',
             fontWeight: 600, fontSize: 12 }}>
             {formatAmount(Math.round(Number(p.value ?? 0)))}
           </span>
@@ -151,8 +151,7 @@ export default function AreaChartPanel({
         marginBottom: 12, gap: 8, flexWrap: 'wrap' }}>
         <div style={{ minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-1)',
-              fontFamily: "'Google Sans', sans-serif" }}>
+            <span style={{ fontSize: 14, fontWeight: 500, color: 'var(--text-1)' }}>
               Portfolio Performance
             </span>
             {!usingReal && (
@@ -177,7 +176,7 @@ export default function AreaChartPanel({
             {([['all', 'All'], ['networth', 'Net Worth']] as [View, string][]).map(([v, lbl]) => (
               <button key={v} onClick={() => setView(v)} style={{
                 padding: '3px 10px', borderRadius: 6, border: 'none', cursor: 'pointer',
-                fontSize: 11, fontFamily: "'Google Sans', sans-serif", fontWeight: 500,
+                fontSize: 11, fontWeight: 500,
                 background: view === v ? 'var(--bg-surface)' : 'transparent',
                 color:      view === v ? 'var(--text-1)'     : 'var(--text-2)',
                 boxShadow:  view === v ? '0 1px 3px rgba(0,0,0,.15)' : 'none',
@@ -193,7 +192,7 @@ export default function AreaChartPanel({
             {PERIODS.map(p => (
               <button key={p} onClick={() => setPeriod(p)} style={{
                 fontSize: 11, padding: '3px 9px', borderRadius: 12, cursor: 'pointer',
-                fontFamily: "'Google Sans', sans-serif", fontWeight: 500,
+                fontWeight: 500,
                 border: 'none', minHeight: 26,
                 background: period === p ? 'var(--blue)' : 'transparent',
                 color:      period === p ? '#fff'        : 'var(--text-2)',
@@ -223,12 +222,11 @@ export default function AreaChartPanel({
         ].map(s => (
           <div key={s.label} style={{ textAlign: 'center' }}>
             <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.08em',
-              textTransform: 'uppercase', color: 'var(--text-2)', marginBottom: 4,
-              fontFamily: "'Google Sans', sans-serif" }}>
+              textTransform: 'uppercase', color: 'var(--text-2)', marginBottom: 4 }}>
               {s.label}
             </div>
             <div style={{ fontSize: narrow ? 12 : 14, fontWeight: 700,
-              color: s.color, fontFamily: "'Google Sans Mono', monospace", lineHeight: 1 }}>
+              color: s.color, fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>
               {s.value}
             </div>
             {s.sub && (

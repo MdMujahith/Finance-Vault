@@ -1,14 +1,14 @@
 /*
  * App.css — Finance Vault
  * ────────────────────────
- * Global shared styles that apply across the entire app.
- * Component-specific styles stay in each component.
- * Layout and theme tokens live in index.css.
+ * Shared component styles used across the entire app.
+ * Component-specific styles stay in each component's CSS file.
+ * Layout and design tokens live in design-tokens.css and index.css.
  */
 
 /* ── Text selection ──────────────────────────────────── */
 ::selection {
-  background: rgba(66, 133, 244, 0.22);
+  background: var(--accent-bg);
   color: var(--text-1);
 }
 
@@ -19,18 +19,8 @@
 }
 
 @keyframes slide-up {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slide-in-right {
-  from { opacity: 0; transform: translateX(16px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(52,168,83,0.4); }
-  60%       { box-shadow: 0 0 0 5px rgba(52,168,83,0); }
 }
 
 @keyframes spin {
@@ -38,27 +28,26 @@
 }
 
 /* ── Shared modal overlay ────────────────────────────── */
-/* Used by AddModal, GoalModal, LogoutConfirmModal etc.  */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.52);
-  z-index: 200;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px;
+  padding: var(--space-6) var(--space-4);
   animation: fade-in 0.15s ease;
 }
 
 .modal-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-md);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   width: 100%;
   max-width: 440px;
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
-  animation: slide-up 0.18s cubic-bezier(0.32, 0.72, 0, 1);
+  box-shadow: var(--shadow-lg);
+  animation: slide-up 0.18s var(--ease-out);
 }
 
 /* Mobile: modal becomes bottom sheet */
@@ -69,62 +58,61 @@
   }
   .modal-card {
     max-width: 100%;
-    border-radius: 20px 20px 0 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
     max-height: 92dvh;
     overflow-y: auto;
-    animation: slide-up 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+    animation: slide-up 0.22s var(--ease-out);
   }
 }
 
 /* ── Shared form input ───────────────────────────────── */
-/* Apply to inputs that don't have a component-specific style */
 .fv-input {
   width: 100%;
   background: var(--bg-input);
   border: 1px solid var(--border-md);
-  border-radius: 8px;
-  padding: 10px 12px;
-  font-size: 13px;
+  border-radius: var(--radius-md);
+  padding: 10px var(--space-3);
+  font-size: var(--text-base);
   color: var(--text-1);
-  font-family: 'Google Sans Text', sans-serif;
+  font-family: var(--font-sans);
   outline: none;
   box-sizing: border-box;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
   -webkit-appearance: none;
 }
 .fv-input:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
 }
 .fv-input::placeholder {
   color: var(--text-2);
   opacity: 0.6;
 }
 @media (max-width: 768px) {
-  .fv-input { font-size: 16px; }
+  .fv-input { font-size: var(--text-lg); }
 }
 
 /* ── Shared select ───────────────────────────────────── */
 .fv-select {
   background: var(--bg-input);
   border: 1px solid var(--border-md);
-  border-radius: 8px;
-  padding: 9px 32px 9px 12px;
-  font-size: 13px;
+  border-radius: var(--radius-md);
+  padding: 9px 32px 9px var(--space-3);
+  font-size: var(--text-base);
   color: var(--text-1);
-  font-family: 'Google Sans', sans-serif;
+  font-family: var(--font-sans);
   outline: none;
   cursor: pointer;
   box-sizing: border-box;
-  transition: border-color 0.15s;
+  transition: border-color var(--duration-fast);
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa0a6' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b8f96' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 10px center;
 }
 .fv-select:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
 }
 
 /* ── Shared icon button ──────────────────────────────── */
@@ -136,9 +124,9 @@
   border: none;
   cursor: pointer;
   color: var(--text-2);
-  border-radius: 6px;
-  padding: 6px;
-  transition: background 0.12s, color 0.12s;
+  border-radius: var(--radius-md);
+  padding: var(--space-1);
+  transition: background var(--duration-fast), color var(--duration-fast);
   -webkit-tap-highlight-color: transparent;
 }
 .fv-icon-btn:hover {
@@ -156,7 +144,7 @@
   );
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.4s ease infinite;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
 }
 
 @keyframes skeleton-shimmer {
@@ -170,37 +158,36 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 40px 20px;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-5);
   text-align: center;
 }
 .empty-state-icon {
   font-size: 28px;
   line-height: 1;
-  opacity: 0.5;
+  opacity: 0.4;
+  color: var(--text-2);
 }
 .empty-state-text {
-  font-size: 13px;
+  font-size: var(--text-base);
   color: var(--text-2);
-  font-family: 'Google Sans Text', sans-serif;
 }
 
 /* ── Badge ───────────────────────────────────────────── */
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 600;
-  font-family: 'Google Sans', sans-serif;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
   white-space: nowrap;
 }
-.badge-green { background: var(--green-bg); color: var(--green-text); }
-.badge-red   { background: var(--red-bg);   color: var(--red-text);   }
-.badge-blue  { background: rgba(66,133,244,.1); color: var(--blue-text); }
-.badge-muted { background: var(--bg-hover);  color: var(--text-2);    }
+.badge-green { background: var(--positive-bg); color: var(--positive-text); }
+.badge-red   { background: var(--negative-bg); color: var(--negative-text); }
+.badge-blue  { background: var(--accent-bg);   color: var(--accent-text); }
+.badge-muted { background: var(--bg-hover);    color: var(--text-2); }
 
 /* ── Divider ─────────────────────────────────────────── */
 .fv-divider {
@@ -221,7 +208,8 @@
   white-space: nowrap;
 }
 
-/* ── Monospace numbers ───────────────────────────────── */
+/* ── Tabular numbers ─────────────────────────────────── */
 .mono {
-  font-family: 'Google Sans Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
 }

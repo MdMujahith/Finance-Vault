@@ -94,13 +94,11 @@ export default function DashboardContainer({ page, setPage, formatAmount, onData
         const newItem = await addAsset({
           name: data.name, category: data.category,
           purchase_value: isNaN(pur) || pur <= 0 ? cur : pur,
-          current_value: cur,
-        });
+          current_value: cur });
         setAssets(p => [...p, newItem]);
       } else {
         const newItem = await addLiability({
-          name: data.name, category: data.category, value: Number(data.value),
-        });
+          name: data.name, category: data.category, value: Number(data.value) });
         setLiabilities(p => [...p, newItem]);
       }
     }
@@ -116,15 +114,13 @@ export default function DashboardContainer({ page, setPage, formatAmount, onData
             <div>
               <h1 style={{
                 fontSize: 24, fontWeight: 500, color: 'var(--text-1)',
-                fontFamily: "'Google Sans', sans-serif", margin: 0,
-              }}>
+                fontFamily: "'Google Sans', sans-serif", margin: 0 }}>
                 Portfolio Overview
               </h1>
               <p style={{ fontSize: 12, color: 'var(--text-2)', marginTop: 3 }}>
                 {new Date().toLocaleString('en-IN', {
                   weekday: 'short', day: '2-digit', month: 'short',
-                  hour: '2-digit', minute: '2-digit',
-                })}
+                  hour: '2-digit', minute: '2-digit' })}
               </p>
             </div>
           </div>

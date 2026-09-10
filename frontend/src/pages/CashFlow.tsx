@@ -14,13 +14,11 @@ import {
   TrendingUp, Wallet, ArrowUpCircle, ArrowDownCircle,
   Briefcase, Home, DollarSign, BarChart2, Package,
   UtensilsCrossed, Car, Zap, ShoppingBag, HeartPulse,
-  Clapperboard, BookOpen, PiggyBank,
-} from 'lucide-react';
+  Clapperboard, BookOpen, PiggyBank } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
-  Tooltip, ResponsiveContainer,
-} from 'recharts';
+  Tooltip, ResponsiveContainer } from 'recharts';
 import { useSettings } from '../contexts/SettingsContext';
 import ConfirmDeleteModal from '../components/ui/ConfirmDeleteModal'; // ✨ NEW IMPORT
 import { API, fetchOpts } from '../lib/api';
@@ -63,8 +61,7 @@ const EXPENSE_CATS: Record<string, { color: string; bg: string; Icon: LucideIcon
   education:     { color: '#3949ab', bg: 'rgba(57,73,171,.1)',   Icon: BookOpen        },
   rent:          { color: '#6d4c41', bg: 'rgba(109,76,65,.1)',   Icon: Home            },
   savings:       { color: '#43a047', bg: 'rgba(67,160,71,.1)',   Icon: PiggyBank       },
-  other:         { color: '#757575', bg: 'rgba(117,117,117,.1)', Icon: Package         },
-};
+  other:         { color: '#757575', bg: 'rgba(117,117,117,.1)', Icon: Package         } };
 const EXPENSE_KEYS = Object.keys(EXPENSE_CATS);
 
 const INCOME_TYPES: Record<string, { color: string; bg: string; Icon: LucideIcon; label: string }> = {
@@ -73,8 +70,7 @@ const INCOME_TYPES: Record<string, { color: string; bg: string; Icon: LucideIcon
   rental:     { color: '#6d4c41', bg: 'rgba(109,76,65,.1)',   Icon: Home,       label: 'Rental'     },
   business:   { color: '#f9a825', bg: 'rgba(249,168,37,.1)',  Icon: BarChart2,  label: 'Business'   },
   investment: { color: '#34a853', bg: 'rgba(52,168,83,.1)',   Icon: TrendingUp, label: 'Investment' },
-  other:      { color: '#757575', bg: 'rgba(117,117,117,.1)', Icon: Wallet,     label: 'Other'      },
-};
+  other:      { color: '#757575', bg: 'rgba(117,117,117,.1)', Icon: Wallet,     label: 'Other'      } };
 const INCOME_TYPE_KEYS = Object.keys(INCOME_TYPES);
 const FREQUENCIES = ['monthly','quarterly','annual','one_time'] as const;
 const FREQ_LABELS: Record<string, string> = { monthly: 'Monthly', quarterly: 'Quarterly', annual: 'Annual', one_time: 'One-time' };
@@ -135,8 +131,7 @@ function ExpenseModal({ initial, onClose, onSave, defaultDate }: {
       const url = editing ? `${API}/expenses/${initial!.id}` : `${API}/expenses`;
       const res = await fetch(url, fetchOpts({
         method: editing ? 'PUT' : 'POST',
-        body: JSON.stringify({ title: title.trim(), category: cat, amount: amt, date, notes: notes || null }),
-      }));
+        body: JSON.stringify({ title: title.trim(), category: cat, amount: amt, date, notes: notes || null }) }));
       if (!res.ok) throw new Error(await res.text());
       onSave(await res.json());
     } catch (e: unknown) { setError(e instanceof Error ? e.message : 'Save failed'); setSaving(false); }
@@ -206,8 +201,7 @@ function IncomeModal({ initial, onClose, onSave, defaultMonth, fmtAmt }: {
       const url = editing ? `${API}/income/${initial!.id}` : `${API}/income`;
       const res = await fetch(url, fetchOpts({
         method: editing ? 'PUT' : 'POST',
-        body: JSON.stringify({ name: name.trim(), source_type: type, amount: amt, frequency: freq, month, date, notes: notes || null }),
-      }));
+        body: JSON.stringify({ name: name.trim(), source_type: type, amount: amt, frequency: freq, month, date, notes: notes || null }) }));
       if (!res.ok) throw new Error(await res.text());
       onSave(await res.json());
     } catch (e: unknown) { setError(e instanceof Error ? e.message : 'Save failed'); setSaving(false); }
@@ -528,8 +522,7 @@ export default function CashFlow({ formatAmount: fmtProp }: Props) {
     background: 'var(--bg-input)', border: '1px solid var(--border-md)',
     borderRadius: 8, padding: '7px 12px', color: 'var(--text-1)',
     fontFamily: "'Google Sans Text', sans-serif", fontSize: 13,
-    outline: 'none', boxSizing: 'border-box', WebkitAppearance: 'none',
-  };
+    outline: 'none', boxSizing: 'border-box', WebkitAppearance: 'none' };
 
   const openAdd = () => {
     if (tab === 'income') { setSelInc(null); setIncModal('add'); }

@@ -1,0 +1,217 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Sidebar.css — Finance Vault navigation sidebar
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Nav section ───────────────────────── */
+.sb-nav-section { display: block; }
+
+/* Mobile drag handle */
+.sb-handle {
+  display: none;
+  width: 40px;
+  height: 4px;
+  background: var(--border-md);
+  border-radius: 2px;
+  margin: 10px auto 2px;
+}
+@media (max-width: 768px) { .sb-handle { display: block; } }
+
+/* ── Nav item ────────────────────────────────────────────────────────── */
+.sb-nav-item {
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* ── Portfolio row ───────────────────────────────────────────────────── */
+.sb-port-summary {
+  margin: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  background: var(--bg-hover);
+}
+
+.sb-port-label {
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--text-1);
+}
+
+.sb-port-sub {
+  font-size: var(--text-xs);
+  color: var(--text-2);
+  margin-top: 2px;
+}
+
+.sb-port-value {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-port-row {
+  padding: 10px var(--space-4);
+  cursor: pointer;
+}
+
+/* ── Watchlist ────────────────────────────────────────────────────────── */
+.sb-watch-row {
+  padding: 10px var(--space-4);
+  gap: var(--space-2);
+  position: relative;
+}
+
+.sb-watch-sym {
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-watch-name {
+  font-size: var(--text-xs);
+  color: var(--text-2);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-watch-price {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-watch-chg {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+/* ── Input ────────────────────────────────────────────────────────────── */
+.sb-inp {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-md);
+  border-radius: var(--radius-md);
+  padding: 9px var(--space-3);
+  color: var(--text-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  outline: none;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  transition: border-color var(--duration-fast);
+}
+.sb-inp:focus { border-color: var(--accent); }
+@media (max-width: 768px) { .sb-inp { font-size: var(--text-lg); padding: 11px var(--space-3); } }
+
+/* ── Remove button ───────────────────────────────────────────────────── */
+.sb-x {
+  background: none;
+  border: none;
+  color: var(--text-2);
+  cursor: pointer;
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  min-width: 28px;
+  min-height: 28px;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--duration-fast), color var(--duration-fast);
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+.sidebar-item:hover .sb-x, .sb-x:focus { opacity: 1; }
+.sb-x:hover, .sb-x:active { color: var(--negative-text); opacity: 1; }
+@media (max-width: 768px) { .sb-x { opacity: 0.5; } }
+
+/* ── Icon button ─────────────────────────────────────────────────────── */
+.sb-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-2);
+  padding: var(--space-1);
+  display: flex;
+  align-items: center;
+  min-width: 28px;
+  min-height: 28px;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  opacity: 0.6;
+  transition: opacity var(--duration-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+.sb-icon-btn:hover, .sb-icon-btn:active { opacity: 1; }
+
+/* ── Add panel ───────────────────────────────────────────────────────── */
+.sb-add-panel {
+  margin: var(--space-1) var(--space-3) var(--space-2);
+  padding: var(--space-3);
+  background: var(--bg-hover);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-md);
+}
+
+.sb-add-label {
+  font-size: var(--text-xs);
+  color: var(--text-2);
+  margin-bottom: var(--space-2);
+  font-weight: var(--weight-medium);
+}
+
+.sb-add-btn {
+  flex: 1;
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 10px 0;
+  cursor: pointer;
+  font-size: var(--text-base);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: opacity var(--duration-fast);
+}
+.sb-add-btn:disabled { opacity: 0.7; }
+
+.sb-cancel-btn {
+  background: var(--bg-input);
+  border: 1px solid var(--border-md);
+  border-radius: var(--radius-md);
+  padding: 10px var(--space-3);
+  cursor: pointer;
+  color: var(--text-2);
+  font-size: var(--text-base);
+  font-family: var(--font-sans);
+  transition: background var(--duration-fast);
+}
+.sb-cancel-btn:hover { background: var(--border-md); }
+
+/* ── Animations ──────────────────────────────────────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinning { animation: spin 0.8s linear infinite; }
+
+/* ── Mobile overrides ────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sb-nav-item    { padding: var(--space-3) var(--space-5) !important; }
+  .sb-port-row    { padding: var(--space-3) var(--space-5) !important; }
+  .sb-watch-row   { padding: var(--space-3) var(--space-5) !important; }
+  .sidebar-section-label { padding: var(--space-4) var(--space-5) var(--space-1) !important; }
+}

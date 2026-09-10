@@ -1,11 +1,9 @@
 import { useState, useMemo } from 'react';
 import {
   TrendingDown, PlusCircle, Trash2, Edit2,
-  ArrowLeft, Filter, ArrowUpDown, AlertTriangle, ShieldCheck,
-} from 'lucide-react';
+  ArrowLeft, Filter, ArrowUpDown, AlertTriangle, ShieldCheck } from 'lucide-react';
 import {
-  PieChart, Pie, Cell, Tooltip, ResponsiveContainer,
-} from 'recharts';
+  PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 import type { FinanceItem } from '../types';
 import './LiabilitiesPage.css';
 
@@ -22,8 +20,7 @@ interface Props {
 
 const CAT_COLOR: Record<string, string> = {
   mortgage: '#e53935', loan: '#ef5350',
-  'credit card': '#ff7043', other: '#ff8a65',
-};
+  'credit card': '#ff7043', other: '#ff8a65' };
 const FALLBACK_COLORS = ['#e53935','#ef5350','#ff7043','#ff8a65','#ffb74d'];
 
 function catColor(cat: string, i = 0) {
@@ -60,8 +57,7 @@ function TooltipPie({ active, payload }: {
   );
 }
 export default function LiabilitiesPage({
-  liabilities, totalAssets, onDelete, onAdd, onEdit, onBack, loading, formatAmount,
-}: Props) {
+  liabilities, totalAssets, onDelete, onAdd, onEdit, onBack, loading, formatAmount }: Props) {
   const [filterCat, setFilterCat] = useState('all');
   const [sortKey,   setSortKey]   = useState<SortKey>('value');
   const [sortDir,   setSortDir]   = useState<SortDir>('desc');
@@ -85,8 +81,7 @@ export default function LiabilitiesPage({
       .map((l, i) => ({
         name:  l.name.length > 12 ? l.name.slice(0, 11) + '…' : l.name,
         value: l.value ?? 0,
-        fill:  catColor(l.category, i),
-      }));
+        fill:  catColor(l.category, i) }));
     return { total, ratio, largest, byCategory, pieData, barData };
   }, [liabilities, totalAssets]);
 
@@ -119,8 +114,7 @@ export default function LiabilitiesPage({
           gap: 6, padding: '7px 12px',
           background: 'var(--bg-card)', border: '1px solid var(--border-md)',
           borderRadius: 10, cursor: 'pointer', color: 'var(--text-2)', fontSize: 12,
-          fontFamily: "'Google Sans', sans-serif", fontWeight: 500, transition: 'all .15s',
-        }}>
+          fontFamily: "'Google Sans', sans-serif", fontWeight: 500, transition: 'all .15s' }}>
           <ArrowLeft size={14} /> Dashboard
         </button>
         <div style={{ flex: 1 }}>
@@ -211,8 +205,7 @@ export default function LiabilitiesPage({
         {/* Callout */}
 <p style={{
   marginTop: 10, fontSize: 12, color: 'var(--text-2)',
-  lineHeight: 1.6, fontFamily: "'Google Sans Text', sans-serif",
-}}>
+  lineHeight: 1.6, fontFamily: "'Google Sans Text', sans-serif" }}>
   Your debt-to-asset ratio is <strong style={{ color: col }}>{stats.ratio.toFixed(1)}%</strong>.{' '}
   {clamped <= 30 ? "You're in great shape — keep building assets." : clamped <= 50 ? 'Moderate debt load — aim to pay down high-interest liabilities first.' : 'High debt load — a structured debt reduction plan should be a priority.'}
 </p>

@@ -514,7 +514,7 @@ export default function SettingsPanel({ isOpen, onClose, user }: Props) {
               <div style={{ flex: 1 }}>
                 <div className="sp3-row-label">Finance Vault</div>
                 <div className="sp3-row-sub">
-                  v{APP_VERSION} · Built with ❤️
+                  Version {APP_VERSION}
                 </div>
               </div>
             </div>
@@ -565,18 +565,8 @@ export default function SettingsPanel({ isOpen, onClose, user }: Props) {
 
         {/* ── Footer ── */}
         <div className="sp3-footer">
-          <div className="sp3-footer-status">
-            <div className="sp3-pulse" />
-            All systems operational
-          </div>
-          <span
-            style={{
-              fontSize: 11,
-              color: "rgba(255,255,255,0.2)",
-              fontFamily: "'Google Sans', sans-serif",
-            }}
-          >
-            Finance Vault
+          <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-2)', opacity: 0.5 }}>
+            Finance Vault v{APP_VERSION}
           </span>
         </div>
       </aside>

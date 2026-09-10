@@ -9,7 +9,7 @@
   }
   .nwh-del-btn:hover, .nwh-del-btn:active { color: var(--red-text); }
   .nwh-stat-val {
-    font-size: 20px; font-weight: 500; font-family: 'Google Sans Mono', monospace;
+    font-size: 20px; font-weight: 500; 
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   @media (max-width: 480px) {

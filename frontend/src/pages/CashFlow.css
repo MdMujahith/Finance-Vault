@@ -2,7 +2,7 @@
   .cf-tab {
     flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
     padding: 8px 14px; border-radius: 9px; border: none; cursor: pointer;
-    font-size: 13px; font-weight: 500; font-family: 'Google Sans', sans-serif;
+    font-size: 13px; font-weight: 500; 
     transition: all .15s; background: transparent; color: var(--text-2);
     -webkit-tap-highlight-color: transparent; white-space: nowrap;
   }
@@ -22,7 +22,7 @@
   .cf-inp {
     width: 100%; background: var(--bg-input); border: 1px solid var(--border-md);
     border-radius: 8px; padding: 10px 12px; color: var(--text-1);
-    font-family: 'Google Sans Text', sans-serif; font-size: 14px;
+     font-size: 14px;
     outline: none; box-sizing: border-box; -webkit-appearance: none; transition: border-color .15s;
   }
   .cf-inp:focus { border-color: var(--blue); }

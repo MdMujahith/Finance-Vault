@@ -47,8 +47,7 @@ function CustomTooltip({ active, payload, formatAmount }: {
       <div style={{ color: 'var(--text-2)', marginBottom: 4, textTransform: 'capitalize' }}>
         {String(d.name ?? '')}
       </div>
-      <div style={{ color: 'var(--text-1)', fontFamily: "'Google Sans Mono', monospace",
-        fontWeight: 600 }}>
+      <div style={{ color: 'var(--text-1)', fontVariantNumeric: 'tabular-nums', fontSize: 13, fontWeight: 500 }}>
         {formatAmount(Number(d.value ?? 0))}
       </div>
     </div>
@@ -92,7 +91,7 @@ export default function DonutChart({ assets, investments = [], formatAmount }: P
     <div className="card" style={{ padding: '18px 20px', display: 'flex', flexDirection: 'column' }} ref={cardRef}>
 
       {/* Title — unchanged */}
-      <span style={{ fontSize: 14, fontWeight: 500, color: 'var(--text-3)', marginBottom: 4, fontFamily: "'Google Sans', sans-serif" }}>
+      <span style={{ fontSize: 14, fontWeight: 500, color: 'var(--text-3)', marginBottom: 4 }}>
         Asset Allocation
       </span>
       <span style={{ fontSize: 11, color: 'var(--text-2)', marginBottom: 8 }}>
@@ -153,7 +152,7 @@ export default function DonutChart({ assets, investments = [], formatAmount }: P
           {/* Total row — uses formatAmount */}
           <div style={{ borderTop: '1px solid var(--border)', marginTop: 10, paddingTop: 8, display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
             <span style={{ color: 'var(--text-2)' }}>Total</span>
-            <span style={{ color: 'var(--text-1)', fontWeight: 500, fontFamily: "'Google Sans Mono', monospace" }}>
+            <span style={{ color: 'var(--text-1)', fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>
               {formatAmount(total)}
             </span>
           </div>

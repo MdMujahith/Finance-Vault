@@ -55,7 +55,7 @@ const CSS = `
   .lm-title {
     font-size: 17px; font-weight: 600;
     color: var(--text-1);
-    font-family: 'Google Sans', sans-serif;
+    
     text-align: center; margin: 0 0 8px;
   }
 
@@ -63,7 +63,7 @@ const CSS = `
     font-size: 13px; color: var(--text-2);
     text-align: center; line-height: 1.55;
     margin: 0 0 24px;
-    font-family: 'Google Sans Text', sans-serif;
+    
   }
 
   .lm-name {
@@ -81,7 +81,7 @@ const CSS = `
     padding: 10px 0;
     border-radius: 10px;
     font-size: 13px;
-    font-family: 'Google Sans', sans-serif;
+    
     font-weight: 500;
     cursor: pointer;
     border: none;

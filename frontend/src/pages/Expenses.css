@@ -11,7 +11,7 @@
   .em-input {
     width: 100%; background: var(--bg-input); border: 1px solid var(--border-md);
     border-radius: 8px; padding: 9px 12px; color: var(--text-1);
-    font-family: 'Google Sans Text', sans-serif; font-size: 14px;
+     font-size: 14px;
     outline: none; box-sizing: border-box; -webkit-appearance: none;
     appearance: none; transition: border-color .15s;
   }

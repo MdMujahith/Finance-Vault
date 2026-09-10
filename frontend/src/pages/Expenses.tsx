@@ -2,13 +2,11 @@ import React, { useEffect, useState, useRef } from 'react';
 import {
   PlusCircle, Trash2, Edit2, Receipt,
   UtensilsCrossed, Car, Zap, ShoppingBag,
-  HeartPulse, Clapperboard, BookOpen, Home, PiggyBank, Package,
-} from 'lucide-react';
+  HeartPulse, Clapperboard, BookOpen, Home, PiggyBank, Package } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
-  Tooltip, ResponsiveContainer, PieChart, Pie, Cell,
-} from 'recharts';
+  Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import './Expenses.css';
 
 
@@ -36,8 +34,7 @@ const CATS: Record<string, { color: string; bg: string; Icon: LucideIcon }> = {
   education:     { color: '#3949ab', bg: 'rgba(57,73,171,.1)',   Icon: BookOpen        },
   rent:          { color: '#6d4c41', bg: 'rgba(109,76,65,.1)',   Icon: Home            },
   savings:       { color: '#43a047', bg: 'rgba(67,160,71,.1)',   Icon: PiggyBank       },
-  other:         { color: '#757575', bg: 'rgba(117,117,117,.1)', Icon: Package         },
-};
+  other:         { color: '#757575', bg: 'rgba(117,117,117,.1)', Icon: Package         } };
 const CAT_KEYS = Object.keys(CATS);
 
 function fmt(n: number) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
@@ -93,8 +90,7 @@ function ExpenseModal({ initial, onClose, onSave, defaultDate }: {
       const method = editing ? 'PUT' : 'POST';
       const res = await fetch(url, {
         method, headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title: title.trim(), category: cat, amount: amt, date, notes: notes || null }),
-      });
+        body: JSON.stringify({ title: title.trim(), category: cat, amount: amt, date, notes: notes || null }) });
       if (!res.ok) throw new Error(await res.text());
       onSave(await res.json());
     } catch (e: unknown) {
@@ -249,8 +245,7 @@ export default function Expenses() {
     width: '100%', background: 'var(--bg-input)', border: '1px solid var(--border-md)',
     borderRadius: 8, padding: '9px 12px', color: 'var(--text-1)',
     fontFamily: "'Google Sans Text', sans-serif", fontSize: 14,
-    outline: 'none', boxSizing: 'border-box',
-  };
+    outline: 'none', boxSizing: 'border-box' };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -268,8 +263,7 @@ export default function Expenses() {
                 fontSize: 12, fontWeight: 500, padding: '4px 14px', borderRadius: 16, border: 'none', cursor: 'pointer',
                 fontFamily: "'Google Sans', sans-serif", transition: 'all .15s', minHeight: 30,
                 background: view === v ? 'var(--blue)' : 'transparent',
-                color: view === v ? '#fff' : 'var(--text-2)',
-              }}>
+                color: view === v ? '#fff' : 'var(--text-2)' }}>
                 {v.charAt(0).toUpperCase() + v.slice(1)}
               </button>
             ))}
@@ -297,8 +291,7 @@ export default function Expenses() {
               fontSize: 11, fontWeight: 600, padding: '5px 12px', borderRadius: 20, cursor: 'pointer',
               fontFamily: "'Google Sans', sans-serif", border: 'none', minHeight: 30,
               background: filterCat === k ? (k === 'all' ? 'var(--blue)' : CATS[k]?.color ?? 'var(--blue)') : 'var(--bg-hover)',
-              color: filterCat === k ? '#fff' : 'var(--text-2)',
-            }}>
+              color: filterCat === k ? '#fff' : 'var(--text-2)' }}>
               {k === 'all' ? 'All' : k.charAt(0).toUpperCase() + k.slice(1)}
             </button>
           ))}

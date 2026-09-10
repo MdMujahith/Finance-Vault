@@ -8,12 +8,10 @@
 import { useState, useMemo } from 'react';
 import {
   TrendingUp, TrendingDown, PlusCircle, Trash2, Edit2,
-  ArrowLeft, Filter, ArrowUpDown,
-} from 'lucide-react';
+  ArrowLeft, Filter, ArrowUpDown } from 'lucide-react';
 import {
   PieChart, Pie, Cell, Tooltip, ResponsiveContainer,
-  BarChart, Bar, XAxis, YAxis, CartesianGrid,
-} from 'recharts';
+  BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import type { FinanceItem } from '../types';
 import './AssetsPage.css';
 
@@ -29,8 +27,7 @@ interface Props {
 
 const CAT_COLOR: Record<string, string> = {
   equity: '#34a853', crypto: '#fbbc04', 'real estate': '#4285f4',
-  bonds: '#00acc1', cash: '#43a047', gold: '#ff8f00', other: '#9e9e9e',
-};
+  bonds: '#00acc1', cash: '#43a047', gold: '#ff8f00', other: '#9e9e9e' };
 const FALLBACK_COLORS = ['#4285f4','#34a853','#fbbc04','#e53935','#9c27b0','#ff6d00','#00acc1'];
 
 function catColor(cat: string, i = 0) {
@@ -86,8 +83,7 @@ export default function AssetsPage({ assets, onDelete, onAdd, onEdit, onBack, lo
       .map(a => ({
         name: a.name.length > 12 ? a.name.slice(0, 11) + '…' : a.name,
         value: a.current_value ?? 0,
-        fill: catColor(a.category),
-      }));
+        fill: catColor(a.category) }));
 
     return { total, invested, gain, gainPct, isUp: gain >= 0, best, worst, byCategory, pieData, barData };
   }, [assets]);
@@ -128,8 +124,7 @@ export default function AssetsPage({ assets, onDelete, onAdd, onEdit, onBack, lo
           gap: 6, padding: '7px 12px',
           background: 'var(--bg-card)', border: '1px solid var(--border-md)',
           borderRadius: 10, cursor: 'pointer', color: 'var(--text-2)', fontSize: 12,
-          fontFamily: "'Google Sans', sans-serif", fontWeight: 500, transition: 'all .15s',
-        }}>
+          fontFamily: "'Google Sans', sans-serif", fontWeight: 500, transition: 'all .15s' }}>
           <ArrowLeft size={14} /> Dashboard
         </button>
         <div style={{ flex: 1 }}>
@@ -151,25 +146,21 @@ export default function AssetsPage({ assets, onDelete, onAdd, onEdit, onBack, lo
           {[
             {
               label: 'Total Value', value: formatAmount(stats.total),
-              sub: `${assets.length} assets`, color: '#34a853', icon: <TrendingUp size={16} />,
-            },
+              sub: `${assets.length} assets`, color: '#34a853', icon: <TrendingUp size={16} /> },
             {
               label: 'Total Gain / Loss',
               value: (stats.isUp ? '+' : '') + formatAmount(stats.gain),
               sub: `${stats.isUp ? '+' : ''}${stats.gainPct.toFixed(2)}% on cost`,
               color: stats.isUp ? 'var(--green-text)' : 'var(--red-text)',
-              icon: stats.isUp ? <TrendingUp size={16} /> : <TrendingDown size={16} />,
-            },
+              icon: stats.isUp ? <TrendingUp size={16} /> : <TrendingDown size={16} /> },
             {
               label: 'Amount Invested', value: formatAmount(stats.invested),
-              sub: 'total cost basis', color: 'var(--blue-text)', icon: null,
-            },
+              sub: 'total cost basis', color: 'var(--blue-text)', icon: null },
             ...(stats.best ? [{
               label: 'Best Performer',
               value: stats.best.name.length > 14 ? stats.best.name.slice(0, 13) + '…' : stats.best.name,
               sub: '+' + formatAmount((stats.best.current_value ?? 0) - (stats.best.purchase_value ?? 0)),
-              color: 'var(--green-text)', icon: <TrendingUp size={14} />,
-            }] : []),
+              color: 'var(--green-text)', icon: <TrendingUp size={14} /> }] : []),
           ].map((s, i) => (
             <div key={i} className="card" style={{ padding: '14px 16px', position: 'relative', overflow: 'hidden' }}>
               {/* Accent bar */}
@@ -236,7 +227,7 @@ export default function AssetsPage({ assets, onDelete, onAdd, onEdit, onBack, lo
               <BarChart data={stats.barData} layout="vertical" margin={{ top: 0, right: 8, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" horizontal={false} />
                 <XAxis type="number" hide />
-                <YAxis type="category" dataKey="name" width={80} tick={{ fontSize: 11, fill: 'var(--text-2)', fontFamily: 'Google Sans' }} axisLine={false} tickLine={false} />
+                <YAxis type="category" dataKey="name" width={80} tick={{ fontSize: 11, fill: 'var(--text-2)' }} axisLine={false} tickLine={false} />
                 <Tooltip
                   formatter={(v: unknown) => [formatAmount(v as number), 'Value']}
                   contentStyle={{ background: 'var(--bg-card)', border: '1px solid var(--border-md)', borderRadius: 8, fontSize: 12 }}

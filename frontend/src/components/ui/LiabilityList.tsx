@@ -15,8 +15,7 @@ interface Props {
 
 const catColor: Record<string, string> = {
   mortgage: '#e53935', loan: '#ef5350',
-  'credit card': '#ef9a9a', other: '#ff8a65',
-};
+  'credit card': '#ef9a9a', other: '#ff8a65' };
 
 const CSS = `
   .ll-icon-btn {
@@ -118,8 +117,7 @@ export default function LiabilityList({ liabilities, onDelete, onAdd, onEdit, on
             borderRadius: 8, cursor: 'pointer', color: 'var(--text-2)',
             fontSize: 12, fontFamily: "'Google Sans', sans-serif", fontWeight: 500,
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
-            transition: 'color .15s, border-color .15s',
-          }}
+            transition: 'color .15s, border-color .15s' }}
           onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = 'var(--red-text)';  (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--red)'; }}
           onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = 'var(--text-2)';    (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--border)'; }}
         >

@@ -1,0 +1,251 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   TopBar.css — Finance Vault header
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Shell ────────────────────────────────────────────────────────────── */
+.tb-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-4);
+  gap: 0;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--duration-normal);
+}
+
+/* ── Brand ────────────────────────────────────────────────────────────── */
+.tb-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-right: var(--space-5);
+  margin-right: var(--space-1);
+  flex-shrink: 0;
+  text-decoration: none;
+  position: relative;
+}
+.tb-brand::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 20px;
+  background: var(--border-md);
+}
+
+.tb-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: #fff;
+}
+
+.tb-name {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--text-1);
+  letter-spacing: -0.3px;
+  line-height: 1;
+}
+
+/* ── Spacer ───────────────────────────────────────────────────────────── */
+.tb-spacer { flex: 1; }
+
+/* ── Ticker strip ────────────────────────────────────────────────────── */
+.tb-ticker-strip {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0 var(--space-1);
+  height: 28px;
+  margin-right: var(--space-3);
+  background: var(--bg-card);
+}
+
+.tb-ticker-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-2);
+  border-right: 1px solid var(--border);
+  height: 16px;
+}
+.tb-ticker-item:last-of-type { border-right: none; }
+
+.tb-ticker-name {
+  font-size: 10px;
+  font-weight: var(--weight-semibold);
+  color: var(--text-2);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.tb-ticker-data {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.tb-ticker-price {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--text-1);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-ticker-chg {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.tb-ticker-item.up .tb-ticker-chg { color: var(--positive-text); }
+.tb-ticker-item.down .tb-ticker-chg { color: var(--negative-text); }
+
+/* Skeleton placeholders */
+.tb-ticker-item.skeleton .tb-skel-line {
+  height: 10px;
+  width: 45px;
+  background: var(--bg-hover);
+  border-radius: var(--radius-sm);
+  animation: pulse 1.5s infinite;
+}
+
+/* Ticker actions */
+.tb-ticker-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-left: var(--space-2);
+  padding-right: 2px;
+  border-left: 1px solid var(--border);
+}
+
+.tb-live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  transition: background-color var(--duration-normal);
+}
+.tb-live-dot.active {
+  background-color: var(--positive);
+}
+.tb-live-dot.stale { background-color: var(--text-2); }
+
+.tb-refresh-btn {
+  background: none;
+  border: none;
+  color: var(--text-2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: color var(--duration-fast);
+}
+.tb-refresh-btn:hover { color: var(--text-1); }
+
+/* ── Right actions ───────────────────────────────────────────────────── */
+.tb-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--border);
+}
+
+.tb-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-md);
+  background: var(--bg-hover);
+  cursor: pointer;
+  color: var(--text-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+.tb-btn:hover { background: var(--border-md); color: var(--text-1); }
+
+.tb-btn-settings:hover {
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  border-color: rgba(66, 133, 244, 0.2);
+}
+
+.tb-btn-logout:hover {
+  background: var(--negative-bg);
+  color: var(--negative-text);
+  border-color: rgba(220, 53, 69, 0.2);
+}
+
+/* Avatar */
+.tb-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: #fff;
+  flex-shrink: 0;
+  cursor: default;
+  letter-spacing: 0.3px;
+}
+
+/* ── Hamburger (mobile) ──────────────────────────────────────────────── */
+.tb-hamburger {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-2);
+  cursor: pointer;
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  align-items: center;
+  justify-content: center;
+  margin-right: var(--space-1);
+  transition: background var(--duration-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+.tb-hamburger:hover { background: var(--bg-hover); color: var(--text-1); }
+
+/* ── Animations ──────────────────────────────────────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinning { animation: spin 0.8s linear infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 1280px) { .tb-ticker-chg { display: none; } }
+@media (max-width: 1100px) { .tb-ticker-item:nth-child(3) { display: none; } }
+
+@media (max-width: 860px) {
+  .tb-hamburger { display: flex !important; }
+}
+
+@media (max-width: 760px) { .tb-ticker-strip { display: none !important; } }
+@media (max-width: 420px) { .tb-name { display: none; } }

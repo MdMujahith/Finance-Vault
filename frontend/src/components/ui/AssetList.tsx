@@ -29,8 +29,7 @@ const catColor: Record<string, string> = {
   bonds: '#00acc1', 
   cash: '#43a047', 
   gold: '#ff8f00', 
-  other: '#9e9e9e',
-};
+  other: '#9e9e9e' };
 
 export default function AssetList({ 
   assets, 
@@ -242,8 +241,7 @@ export default function AssetList({
             alignItems: 'center', 
             justifyContent: 'center', 
             gap: 5,
-            transition: 'color .15s ease, border-color .15s ease',
-          }}
+            transition: 'color .15s ease, border-color .15s ease' }}
           onMouseEnter={e => { 
             e.currentTarget.style.color = 'var(--blue-text)'; 
             e.currentTarget.style.borderColor = 'var(--blue)'; 

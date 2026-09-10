@@ -17,7 +17,7 @@ const CSS = `
   .eb-icon  { font-size: 48px; line-height: 1; }
   .eb-title {
     font-size: 20px; font-weight: 500; color: var(--text-1);
-    font-family: 'Google Sans', sans-serif; margin: 0;
+     margin: 0;
   }
   .eb-msg {
     font-size: 13px; color: var(--text-2); max-width: 400px;
@@ -27,12 +27,12 @@ const CSS = `
     font-size: 11px; color: var(--red-text); background: var(--red-bg);
     border: 1px solid rgba(229,57,53,.2); border-radius: 8px;
     padding: 8px 14px; max-width: 480px; word-break: break-word;
-    font-family: 'Google Sans Mono', monospace; text-align: left;
+     text-align: left;
   }
   .eb-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
   .eb-btn {
     padding: 9px 20px; border-radius: 20px; font-size: 13px;
-    font-family: 'Google Sans', sans-serif; font-weight: 500;
+     font-weight: 500;
     cursor: pointer; border: none; transition: opacity .15s;
   }
   .eb-btn:hover    { opacity: 0.85; }
@@ -50,13 +50,13 @@ const CSS = `
   .eb-section-text  { flex: 1; min-width: 0; }
   .eb-section-title {
     font-size: 13px; font-weight: 600; color: var(--red-text);
-    font-family: 'Google Sans', sans-serif; margin: 0 0 3px;
+     margin: 0 0 3px;
   }
   .eb-section-msg   { font-size: 12px; color: var(--text-2); margin: 0; }
   .eb-section-retry {
     background: none; border: 1px solid rgba(229,57,53,.35);
     border-radius: 8px; color: var(--red-text); cursor: pointer;
-    font-size: 12px; font-family: 'Google Sans', sans-serif;
+    font-size: 12px; 
     font-weight: 500; padding: 6px 14px; flex-shrink: 0;
     transition: background .15s;
   }
@@ -172,8 +172,7 @@ export function PageErrorBoundary({ children }: { children: ReactNode }) {
 
 export function SectionErrorBoundary({
   children,
-  label,
-}: {
+  label }: {
   children: ReactNode;
   label?: string;
 }) {

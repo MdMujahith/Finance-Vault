@@ -43,7 +43,7 @@
   .sp3-header-left { display: flex; align-items: center; gap: 10px; }
   .sp3-header-title {
     font-size: 15px; font-weight: 600; letter-spacing: -0.2px;
-    color: #fff; font-family: 'Google Sans', sans-serif;
+    color: #fff; 
   }
   [data-theme="light"] .sp3-header-title { color: #111; }
   .sp3-version-badge {
@@ -106,11 +106,11 @@
     width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
     font-size: 18px; font-weight: 700; color: #fff;
-    font-family: 'Google Sans', sans-serif; letter-spacing: .5px;
+     letter-spacing: .5px;
   }
   .sp3-profile-name {
     font-size: 15px; font-weight: 600; color: #fff;
-    font-family: 'Google Sans', sans-serif; margin: 0 0 3px;
+     margin: 0 0 3px;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   [data-theme="light"] .sp3-profile-name { color: #111; }
@@ -138,12 +138,12 @@
   .sp3-edit-lbl {
     font-size: 10px; font-weight: 700; letter-spacing: .09em;
     text-transform: uppercase; color: rgba(255,255,255,0.3);
-    font-family: 'Google Sans', sans-serif;
+    
   }
   [data-theme="light"] .sp3-edit-lbl { color: rgba(0,0,0,0.35); }
   .sp3-edit-input {
     background: transparent; border: none; outline: none;
-    font-size: 13px; color: #fff; font-family: 'Google Sans Text', sans-serif;
+    font-size: 13px; color: #fff; 
     width: 100%; padding: 0;
   }
   [data-theme="light"] .sp3-edit-input { color: #111; }
@@ -158,7 +158,7 @@
     display: flex; align-items: center; gap: 6px;
     padding: 8px 18px; border-radius: 20px; border: none;
     font-size: 12px; font-weight: 600; cursor: pointer;
-    font-family: 'Google Sans', sans-serif; transition: all .2s;
+     transition: all .2s;
     letter-spacing: .01em;
   }
 
@@ -167,7 +167,7 @@
     padding: 20px 20px 8px;
     font-size: 10px; font-weight: 700; letter-spacing: .12em;
     text-transform: uppercase; color: rgba(255,255,255,0.25);
-    font-family: 'Google Sans', sans-serif;
+    
   }
   [data-theme="light"] .sp3-section { color: rgba(0,0,0,0.3); }
 
@@ -195,7 +195,7 @@
   }
   .sp3-row-label {
     font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.85);
-    font-family: 'Google Sans', sans-serif;
+    
   }
   [data-theme="light"] .sp3-row-label { color: #1a1a1a; }
   .sp3-row-sub {
@@ -213,7 +213,7 @@
   .sp3-seg-btn {
     display: flex; align-items: center; gap: 5px; padding: 5px 11px;
     border-radius: 7px; border: none; font-size: 11px; font-weight: 600;
-    cursor: pointer; font-family: 'Google Sans', sans-serif; transition: all .18s;
+    cursor: pointer;  transition: all .18s;
     -webkit-tap-highlight-color: transparent;
   }
   .sp3-seg-off {
@@ -238,7 +238,7 @@
   }
   .sp3-swatch-lbl {
     font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.85); flex: 1;
-    font-family: 'Google Sans', sans-serif;
+    
   }
   [data-theme="light"] .sp3-swatch-lbl { color: #1a1a1a; }
   .sp3-swatch {
@@ -262,14 +262,14 @@
   .sp3-pills-wrap:last-child { border-bottom: none !important; }
   .sp3-pills-lbl {
     font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
-    color: rgba(255,255,255,0.25); font-family: 'Google Sans', sans-serif; margin-bottom: 10px;
+    color: rgba(255,255,255,0.25);  margin-bottom: 10px;
   }
   [data-theme="light"] .sp3-pills-lbl { color: rgba(0,0,0,0.3); }
   .sp3-pills { display: flex; flex-wrap: wrap; gap: 6px; }
   .sp3-pill {
     padding: 5px 11px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12);
     font-size: 12px; font-weight: 500; cursor: pointer;
-    font-family: 'Google Sans', sans-serif; transition: all .15s;
+     transition: all .15s;
     background: transparent; color: rgba(255,255,255,0.5);
     -webkit-tap-highlight-color: transparent; white-space: nowrap;
   }
@@ -318,7 +318,7 @@
   .sp3-danger-btn {
     font-size: 11px; font-weight: 700; color: #ef9a9a; flex-shrink: 0;
     background: rgba(229,57,53,.12); border: none; padding: 5px 11px;
-    border-radius: 8px; cursor: pointer; font-family: 'Google Sans', sans-serif;
+    border-radius: 8px; cursor: pointer; 
     transition: background .15s; -webkit-tap-highlight-color: transparent;
     letter-spacing: .02em;
   }
@@ -337,7 +337,7 @@
   .sp3-footer-status {
     display: flex; align-items: center; gap: 7px;
     font-size: 11px; color: rgba(255,255,255,0.3);
-    font-family: 'Google Sans', sans-serif;
+    
   }
   [data-theme="light"] .sp3-footer-status { color: rgba(0,0,0,0.3); }
   .sp3-pulse {

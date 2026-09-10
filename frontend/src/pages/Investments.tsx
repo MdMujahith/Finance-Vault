@@ -36,13 +36,11 @@ const TYPE_CONFIG: Record<string, { color: string; bg: string; label: string }> 
   mutual_fund: { color: '#34a853', bg: 'rgba(52,168,83,.12)',   label: 'Mutual Fund' },
   etf:         { color: '#00acc1', bg: 'rgba(0,172,193,.12)',   label: 'ETF'         },
   bond:        { color: '#9c27b0', bg: 'rgba(156,39,176,.12)',  label: 'Bond'        },
-  other:       { color: '#9e9e9e', bg: 'rgba(158,158,158,.12)', label: 'Other'       },
-};
+  other:       { color: '#9e9e9e', bg: 'rgba(158,158,158,.12)', label: 'Other'       } };
 const RISK_CONFIG: Record<string, { color: string; bg: string }> = {
   low:    { color: '#34a853', bg: 'rgba(52,168,83,.12)'  },
   medium: { color: '#fbbc04', bg: 'rgba(251,188,4,.12)'  },
-  high:   { color: '#e53935', bg: 'rgba(229,57,53,.12)'  },
-};
+  high:   { color: '#e53935', bg: 'rgba(229,57,53,.12)'  } };
 const ASSET_TYPES = Object.keys(TYPE_CONFIG);
 
 function fmtQ(n: number) { return n % 1 === 0 ? n.toString() : n.toFixed(4); }
@@ -52,8 +50,7 @@ const inp: React.CSSProperties = {
   width: '100%', background: 'var(--bg-input)', border: '1px solid var(--border-md)',
   borderRadius: 8, padding: '9px 12px', color: 'var(--text-1)',
   fontFamily: "'Google Sans Text', sans-serif", fontSize: 14,
-  outline: 'none', boxSizing: 'border-box',
-};
+  outline: 'none', boxSizing: 'border-box' };
 const lbl: React.CSSProperties = { display: 'block', fontSize: 12, color: 'var(--text-2)', fontWeight: 500, marginBottom: 5 };
 
 
@@ -121,9 +118,7 @@ function InvestmentModal({ initial, onClose, onSave, fmtAmt }: {
           buy_price: (!isNaN(b) && b > 0) ? b : null,
           current_price: (!isNaN(c) && c > 0) ? c : null, 
           risk_rating: risk, 
-          notes: notes.trim() || null,
-        }),
-      }));
+          notes: notes.trim() || null }) }));
       if (!res.ok) throw new Error(await res.text());
       onSave(await res.json());
     } catch (e: unknown) {
@@ -222,8 +217,7 @@ function UpdatePriceModal({ inv, onClose, onDone, fmtAmt }: {
     setSaving(true);
     try {
       const res = await fetch(`${API}/investments/${inv.id}/price?current_price=${newVal}`, fetchOpts({
-        method: 'PATCH',
-      }));
+        method: 'PATCH' }));
       if (!res.ok) throw new Error();
       onDone(await res.json());
     } catch { setError('Update failed'); setSaving(false); }
@@ -380,14 +374,12 @@ export default function Investments({ onPortfolioChange, onUpdate, formatAmount:
   const chartData = Object.entries(byType).map(([type, value]) => ({
     type: TYPE_CONFIG[type]?.label ?? type,
     value: Math.round(value),
-    color: TYPE_CONFIG[type]?.color ?? '#9e9e9e',
-  })).sort((a, b) => b.value - a.value);
+    color: TYPE_CONFIG[type]?.color ?? '#9e9e9e' })).sort((a, b) => b.value - a.value);
 
   const th: React.CSSProperties = {
     padding: '8px 10px', textAlign: 'right' as const, color: 'var(--text-2)',
     fontWeight: 500, fontSize: 11, letterSpacing: '.05em',
-    textTransform: 'uppercase' as const, whiteSpace: 'nowrap' as const, cursor: 'pointer',
-  };
+    textTransform: 'uppercase' as const, whiteSpace: 'nowrap' as const, cursor: 'pointer' };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
